@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aulia Cipta Purna Yudha — Data Analyst Portfolio</title>
+  <meta name="description" content="Portfolio Data Analyst & BI Developer — Power BI, Python, SQL, R, dan Data Visualization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f8f5;
+      --bg2: #f2f0eb;
+      --bg3: #ffffff;
+      --text: #1a1917;
+      --text2: #5a5750;
+      --text3: #9a9690;
+      --border: rgba(26,25,23,0.1);
+      --border2: rgba(26,25,23,0.2);
+      --accent: #1a1917;
+      --blue-bg: #e8f0fb;
+      --blue-text: #1a4a9e;
+      --green-bg: #e6f4e8;
+      --green-text: #1a6b2f;
+      --amber-bg: #fdf0d8;
+      --amber-text: #7a4a05;
+      --purple-bg: #eeebfd;
+      --purple-text: #4a35b0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249,248,245,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 2rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 13px;
+      padding: 8px 18px;
+      border: 0.5px solid var(--border2);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--bg2); }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--text3);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--text2);
+    }
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 11px 22px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-dark:hover { opacity: 0.85; }
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text);
+      border: 0.5px solid var(--border2);
+      padding: 11px 22px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-light:hover { background: var(--bg2); }
+    .skill-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      font-size: 12px;
+      padding: 5px 13px;
+      border: 0.5px solid var(--border);
+      border-radius: 20px;
+      color: var(--text2);
+      background: var(--bg3);
+    }
+
+    /* ── SECTIONS ── */
+    section { max-width: 860px; margin: 0 auto; padding: 3rem 2rem; border-bottom: 0.5px solid var(--border); }
+    .sec-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ── STATS ── */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .stat-item { background: var(--bg3); padding: 1.5rem; text-align: center; }
+    .stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .stat-l { font-size: 12px; color: var(--text2); }
+
+    /* ── PROJECTS ── */
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .proj-card {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .proj-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .proj-card.wide { grid-column: span 2; }
+    .proj-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 18px;
+    }
+    .ic-blue { background: var(--blue-bg); color: var(--blue-text); }
+    .ic-green { background: var(--green-bg); color: var(--green-text); }
+    .ic-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .ic-purple { background: var(--purple-bg); color: var(--purple-text); }
+    .proj-name { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+    .proj-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 12px; }
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-weight: 400;
+    }
+    .t-blue { background: var(--blue-bg); color: var(--blue-text); }
+    .t-green { background: var(--green-bg); color: var(--green-text); }
+    .t-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .t-purple { background: var(--purple-bg); color: var(--purple-text); }
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text3);
+      text-decoration: none;
+      margin-top: 10px;
+      transition: color 0.2s;
+    }
+    .proj-link:hover { color: var(--text); }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .about-text p { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .exp-list { display: flex; flex-direction: column; gap: 14px; }
+    .exp-item {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+    .exp-role { font-size: 13px; font-weight: 500; }
+    .exp-place { font-size: 12px; color: var(--text2); margin-top: 2px; }
+    .exp-year { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .contact-card {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+    .contact-card:hover { border-color: var(--border2); }
+    .cc-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+    .cc-val { font-size: 13px; font-weight: 500; word-break: break-all; }
+
+    /* ── FOOTER ── */
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text3);
+    }
+    footer a { color: var(--text3); text-decoration: none; }
+    footer a:hover { color: var(--text2); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade { opacity: 0; animation: fadeUp 0.55s ease forwards; }
+    .fade:nth-child(1) { animation-delay: 0.05s; }
+    .fade:nth-child(2) { animation-delay: 0.15s; }
+    .fade:nth-child(3) { animation-delay: 0.25s; }
+    .fade:nth-child(4) { animation-delay: 0.35s; }
+    .fade:nth-child(5) { animation-delay: 0.45s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      .hero, section { padding: 2.5rem 1.2rem; }
+      .hero h1 { font-size: 2rem; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-card.wide { grid-column: span 1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#">Aulia Yudha.</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- Ganti link href dengan link CV kamu -->
+    <a class="nav-cta" href="cv-kamu.pdf" download>Download CV</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow fade">Data Analyst & BI Developer · Bekasi, Indonesia</div>
+    <h1 class="fade">Turning data into<br><em>clear decisions.</em></h1>
+    <p class="hero-bio fade">
+      Data Analyst & Business Intelligence professional dengan latar belakang Statistika dari Universitas Islam Indonesia.
+      Berpengalaman di bidang BI development, marketing research, dan advanced analytics menggunakan Python, R, SQL, dan Power BI.
+    </p>
+    <div class="hero-actions fade">
+      <a class="btn-dark" href="#projects">Lihat Projects →</a>
+      <!-- Ganti href dengan link LinkedIn kamu -->
+      <a class="btn-light" href="https://linkedin.com/in/aulia-yudha" target="_blank">LinkedIn ↗</a>
+    </div>
+    <div class="skill-chips fade">
+      <span class="chip">Power BI</span>
+      <span class="chip">Python</span>
+      <span class="chip">R</span>
+      <span class="chip">SQL</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Tableau</span>
+      <span class="chip">DAX</span>
+      <span class="chip">Time Series</span>
+      <span class="chip">Machine Learning</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section>
+    <div class="sec-label">Overview</div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <!-- Ganti angka sesuai pencapaian kamu -->
+        <div class="stat-n">12+</div>
+        <div class="stat-l">Projects selesai</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">5</div>
+        <div class="stat-l">Tools dikuasai</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">3</div>
+        <div class="stat-l">Industri</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-label">
+      <span>Featured Projects</span>
+      <!-- Ganti jumlah sesuai jumlah project kamu -->
+      <span>4 projects</span>
+    </div>
+    <div class="proj-grid">
+
+      <!-- PROJECT 1 (FEATURED) — Ganti semua teks & link sesuai project kamu -->
+      <div class="proj-card wide">
+        <div class="proj-icon ic-blue">📊</div>
+        <div class="proj-name">Sales Performance Dashboard</div>
+        <div class="proj-desc">
+          Dashboard interaktif Power BI untuk monitoring penjualan bulanan, perbandingan target vs aktual,
+          dan analisis performa regional secara real-time. Digunakan oleh tim manajemen untuk pengambilan keputusan mingguan.
+        </div>
+        <div class="tag-row">
+          <span class="tag t-blue">Power BI</span>
+          <span class="tag t-amber">SQL Server</span>
+          <span class="tag t-amber">DAX</span>
+        </div>
+        <!-- Ganti href dengan link Power BI / GitHub project kamu -->
+        <a class="proj-link" href="https://github.com/nama-kamu/project-1" target="_blank">Lihat project ↗</a>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="proj-card">
+        <div class="proj-icon ic-green">🐍</div>
+        <div class="proj-name">Customer Segmentation</div>
+        <div class="proj-desc">
+          Analisis kluster pelanggan menggunakan algoritma K-Means untuk membantu tim marketing
+          personalisasi kampanye dan meningkatkan konversi.
+        </div>
+        <div class="tag-row">
+          <span class="tag t-green">Python</span>
+          <span class="tag t-purple">Scikit-learn</span>
+          <span class="tag t-green">Pandas</span>
+        </div>
+        <!-- Ganti href -->
+        <a class="proj-link" href="https://github.com/nama-kamu/project-2" target="_blank">Lihat project ↗</a>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="proj-card">
+        <div class="proj-icon ic-amber">🗄️</div>
+        <div class="proj-name">Revenue Analysis Report</div>
+        <div class="proj-desc">
+          Query SQL kompleks untuk laporan keuangan otomatis, deteksi anomali pendapatan,
+          dan rekap bulanan yang terkirim ke stakeholder via email.
+        </div>
+        <div class="tag-row">
+          <span class="tag t-amber">SQL</span>
+          <span class="tag t-blue">Power BI</span>
+        </div>
+        <!-- Ganti href -->
+        <a class="proj-link" href="https://github.com/nama-kamu/project-3" target="_blank">Lihat project ↗</a>
+      </div>
+
+      <!-- PROJECT 4 — Duplikat / hapus card ini sesuai kebutuhan -->
+      <div class="proj-card">
+        <div class="proj-icon ic-purple">📈</div>
+        <div class="proj-name">HR Attrition Dashboard</div>
+        <div class="proj-desc">
+          Analisis faktor penyebab turnover karyawan menggunakan Python & visualisasi
+          interaktif untuk membantu HR membuat kebijakan retensi.
+        </div>
+        <div class="tag-row">
+          <span class="tag t-purple">Python</span>
+          <span class="tag t-green">Matplotlib</span>
+          <span class="tag t-blue">Power BI</span>
+        </div>
+        <!-- Ganti href -->
+        <a class="proj-link" href="https://github.com/nama-kamu/project-4" target="_blank">Lihat project ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-label">About</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Saya adalah Data Analyst & Business Intelligence professional dengan latar belakang S1 Statistika
+          dari Universitas Islam Indonesia (GPA 3.50). Saya memiliki keahlian mendalam di bidang BI development,
+          data analytics, dan advanced analytics.
+        </p>
+        <p>
+          Pengalaman saya mencakup pengembangan dashboard keuangan berbasis IFRS, migrasi model
+          makroekonomi dari R ke Python, serta membangun predictive model menggunakan regresi linear dan
+          time series untuk institusi perbankan besar seperti Bank Mega dan Bank Neo Commerce.
+        </p>
+        <p>
+          Saya juga berpengalaman di bidang marketing research & strategy, dengan rekam jejak menganalisis
+          segmentasi pelanggan, campaign management, dan competitive analysis di industri media televisi nasional.
+        </p>
+        <p>
+          Pemenang National Data Analysis Competition (DAC) ITS 2015 & peraih penghargaan Best Analysis
+          pada kompetisi yang sama.
+        </p>
+      </div>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-role">Business Intelligence Developer</div>
+          <div class="exp-place">PT. Bumi Amartha Teknologi Mandiri</div>
+          <div class="exp-year">Sep 2022 – Des 2025</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Marketing Research & Strategy Analyst</div>
+          <div class="exp-place">PT. Surya Citra Media Tbk (SCTV)</div>
+          <div class="exp-year">Okt 2018 – Apr 2022</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Marketing Planner & Research Analyst</div>
+          <div class="exp-place">PT. Media Televisi Indonesia (Metro TV)</div>
+          <div class="exp-year">Mar 2016 – Sep 2018</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">S1 Statistika</div>
+          <div class="exp-place">Universitas Islam Indonesia · GPA 3.50</div>
+          <div class="exp-year">2011 – 2015</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-label">Contact</div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:auliaciptapurnayudha@gmail.com">
+        <div class="cc-label">Email</div>
+        <div class="cc-val">auliaciptapurnayudha@gmail.com</div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/aulia-yudha" target="_blank">
+        <div class="cc-label">LinkedIn</div>
+        <div class="cc-val">aulia yudha</div>
+      </a>
+      <a class="contact-card" href="tel:+6252-1499-8345">
+        <div class="cc-label">Phone</div>
+        <div class="cc-val">+62 52-1499-8345</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Aulia Cipta Purna Yudha</span>
+    <span>
+      <a href="#projects">Projects</a> &nbsp;·&nbsp;
+      <a href="#about">About</a> &nbsp;·&nbsp;
+      <a href="#contact">Contact</a>
+    </span>
+  </footer>
+
+</body>
+</html>
